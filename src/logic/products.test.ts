@@ -80,3 +80,10 @@ describe('getProductsByIds', () => {
     expect(ids).toEqual([2, 1]);
   });
 });
+
+describe('getRecommendations: edge cases', () => {
+  it('returns an empty array for an empty list', () => {
+    const products: Product[] = [make(1, 'A', 4)];
+    expect(getRecommendations([], products[0])).toEqual([]);
+  });
+});
