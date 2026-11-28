@@ -4,6 +4,7 @@ import { getDiscount } from './price.ts';
 describe('price', () => {
   describe('compute discount correctly', () => {
     test.each([
+      // old price, current price, discount
       [100, 10, 90],
       [100, 50, 50],
       [100, 100, 0],
@@ -13,7 +14,10 @@ describe('price', () => {
       [3, 1, 67],
       [19.99, 14.99, 25],
       [200, 150, 25],
-      [100, 150, 50],
+      [100, 150, 0],
+      [0, 100, 0],
+      [0, 0, 0],
+      [100, 150, 0],
     ])(
       'old price %d and current price %d should give discount %d',
       (oldPrice, newPrice, expected) => {
