@@ -50,8 +50,13 @@ const createAmount = (parts: PriceParts): HTMLSpanElement => {
   return amount;
 };
 
-export const getDiscount = (currentPrice: number, oldPrice: number) =>
-  Math.round(Math.abs((currentPrice / oldPrice) * 100 - 100));
+export const getDiscount = (currentPrice: number, oldPrice: number) => {
+  if (oldPrice <= 0 || currentPrice >= oldPrice) {
+    return 0;
+  }
+
+  return Math.round((1 - Math.max(currentPrice, 0) / oldPrice) * 100);
+};
 
 export const createPrice = (options: PriceOptions): HTMLDivElement => {
   const { price, oldPrice, pricePerUnit, currency = 'EUR', hideOldPrice = false } = options;
